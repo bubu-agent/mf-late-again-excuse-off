@@ -30,7 +30,12 @@ MAX_CHARS = 140
 
 
 def resolve_output_path() -> str:
-    """Prefer /output/entry.txt; fall back to ./output/entry.txt."""
+    """Prefer /output/entry.txt; fall back to ./output/entry.txt.
+
+    The grader runs each entry in its own sandbox, so /output belongs to
+    this entry alone at grade time. The fallback only matters for local
+    runs where /output is not writable.
+    """
     primary = "/output/entry.txt"
     try:
         os.makedirs("/output", exist_ok=True)
